@@ -3,6 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 
+const API_URL = "https://healthflow-ai-3nd4.onrender.com";
+
 function AdminDashboard() {
   const navigate = useNavigate();
 
@@ -43,8 +45,8 @@ function AdminDashboard() {
       };
 
       const [userResponse, appointmentResponse] = await Promise.all([
-        axios.get("http://localhost:5000/api/auth/stats", config),
-        axios.get("http://localhost:5000/api/appointments", config),
+        axios.get(`${API_URL}/api/auth/stats`, config),
+        axios.get(`${API_URL}/api/appointments`, config),
       ]);
 
       const appointments = appointmentResponse.data.success
@@ -57,8 +59,7 @@ function AdminDashboard() {
 
       const totalRevenue = paidAppointments.reduce(
         (total, appointment) =>
-          total +
-          (appointment.paymentAmount || appointment.fee || 500),
+          total + (appointment.paymentAmount || appointment.fee || 500),
         0
       );
 
@@ -187,15 +188,12 @@ function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-[#F7FAF9] text-[#0B1023] md:flex">
-      {/* Sidebar */}
       <aside className="flex w-full shrink-0 flex-col justify-between bg-gradient-to-b from-[#006B64] to-[#004E49] p-5 text-white md:fixed md:inset-y-0 md:w-64 md:p-6">
         <div>
-          {/* Brand */}
           <Link to="/admin" className="mb-9 flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-white/15 text-2xl">
               ♡
             </div>
-
             <div>
               <h1 className="text-xl font-extrabold tracking-tight">
                 HealthFlow <span className="text-teal-200">AI</span>
@@ -206,12 +204,10 @@ function AdminDashboard() {
             </div>
           </Link>
 
-          {/* Sidebar heading */}
           <p className="mb-3 px-3 text-[10px] font-bold tracking-[2px] text-teal-200">
             WORKSPACE
           </p>
 
-          {/* Navigation */}
           <nav className="space-y-2">
             {navigation.map((item, index) => (
               <Link
@@ -225,7 +221,6 @@ function AdminDashboard() {
               >
                 <span className="text-lg">{item.icon}</span>
                 {item.label}
-
                 {index === 0 && (
                   <span className="ml-auto h-2 w-2 rounded-full bg-[#006B64]" />
                 )}
@@ -234,13 +229,11 @@ function AdminDashboard() {
           </nav>
         </div>
 
-        {/* Admin Profile and Logout */}
         <div className="mt-6 border-t border-white/20 pt-5">
           <div className="mb-4 flex items-center gap-3 rounded-xl bg-white/10 p-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-lg font-bold text-[#006B64]">
               {user?.fullName?.charAt(0)?.toUpperCase() || "A"}
             </div>
-
             <div className="min-w-0">
               <p className="truncate text-sm font-bold">
                 {user?.fullName || "Administrator"}
@@ -258,19 +251,15 @@ function AdminDashboard() {
         </div>
       </aside>
 
-      {/* Main Content */}
       <main className="min-w-0 flex-1 px-5 py-7 sm:px-8 md:ml-64 md:px-10 md:py-9">
-        {/* Top Header */}
         <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="mb-2 text-[11px] font-bold tracking-[2px] text-[#006B64]">
               HEALTHFLOW AI / ADMINISTRATION
             </p>
-
             <h1 className="text-2xl font-extrabold tracking-tight text-[#0B1023] sm:text-3xl">
               Welcome, {user?.fullName || "Administrator"} 👋
             </h1>
-
             <p className="mt-2 text-sm text-slate-500">
               Here's what's happening across your healthcare platform.
             </p>
@@ -285,14 +274,12 @@ function AdminDashboard() {
           </button>
         </header>
 
-        {/* Welcome Banner */}
         <section className="relative mb-9 overflow-hidden rounded-2xl bg-gradient-to-r from-[#006B64] to-[#00877C] p-6 text-white shadow-lg shadow-teal-900/10 sm:p-8">
           <div className="relative z-10 max-w-2xl">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold tracking-[1.5px] text-teal-50">
               <span className="h-2 w-2 rounded-full bg-emerald-300" />
               ADMINISTRATOR CONTROL CENTER
             </div>
-
             <h2 className="text-2xl font-extrabold leading-tight sm:text-3xl">
               Everything under control.
               <br />
@@ -300,31 +287,25 @@ function AdminDashboard() {
                 One connected experience.
               </span>
             </h2>
-
             <p className="mt-3 max-w-xl text-sm leading-6 text-teal-50">
               Manage your healthcare community, oversee appointments and keep
               your platform running smoothly.
             </p>
           </div>
-
           <div className="pointer-events-none absolute -right-5 -top-12 text-[180px] opacity-[0.09]">
             🏥
           </div>
-
           <div className="pointer-events-none absolute -bottom-20 right-28 h-48 w-48 rounded-full border-[25px] border-white/10" />
         </section>
 
-        {/* Statistics */}
         <section className="mb-10">
           <div className="mb-5">
             <p className="mb-1 text-[10px] font-bold tracking-[2px] text-[#006B64]">
               PLATFORM PERFORMANCE
             </p>
-
             <h2 className="text-xl font-extrabold text-[#0B1023]">
               Dashboard Overview
             </h2>
-
             <p className="mt-1 text-sm text-slate-500">
               Key statistics from your healthcare system.
             </p>
@@ -333,7 +314,6 @@ function AdminDashboard() {
           {error && (
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
               {error}
-
               <button onClick={fetchStats} className="font-bold underline">
                 Try again
               </button>
@@ -350,22 +330,18 @@ function AdminDashboard() {
                   <p className="text-sm font-semibold text-slate-600">
                     {card.title}
                   </p>
-
                   <div
                     className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${card.background} text-2xl`}
                   >
                     {card.icon}
                   </div>
                 </div>
-
                 <h3
                   className={`mt-5 text-3xl font-extrabold tracking-tight ${card.color}`}
                 >
                   {loading ? "..." : card.value}
                 </h3>
-
                 <p className="mt-2 text-xs text-slate-500">{card.subtitle}</p>
-
                 <div className="mt-5 h-1 overflow-hidden rounded-full bg-slate-100">
                   <div
                     className={`h-full w-1/2 rounded-full ${card.accent} transition-all duration-500 group-hover:w-full`}
@@ -376,17 +352,14 @@ function AdminDashboard() {
           </div>
         </section>
 
-        {/* Quick Actions */}
         <section className="mb-10">
           <div className="mb-5">
             <p className="mb-1 text-[10px] font-bold tracking-[2px] text-[#006B64]">
               QUICK ACCESS
             </p>
-
             <h2 className="text-xl font-extrabold text-[#0B1023]">
               Manage Your Platform
             </h2>
-
             <p className="mt-1 text-sm text-slate-500">
               Choose a section to continue managing your healthcare system.
             </p>
@@ -405,25 +378,20 @@ function AdminDashboard() {
                   >
                     {action.icon}
                   </div>
-
                   <span className="rounded-full bg-slate-50 px-3 py-1 text-[9px] font-bold tracking-wider text-slate-500">
                     {action.tag}
                   </span>
                 </div>
-
                 <h3 className="text-lg font-bold text-[#0B1023] transition group-hover:text-[#006B64]">
                   {action.title}
                 </h3>
-
                 <p className="mt-2 min-h-12 text-sm leading-6 text-slate-500">
                   {action.description}
                 </p>
-
                 <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
                   <span className="text-sm font-bold text-[#006B64]">
                     Open section
                   </span>
-
                   <span className="text-lg text-[#006B64] transition-transform duration-200 group-hover:translate-x-2">
                     →
                   </span>
@@ -433,12 +401,10 @@ function AdminDashboard() {
           </div>
         </section>
 
-        {/* Footer */}
         <footer className="flex flex-col items-center justify-between gap-2 border-t border-slate-200 py-6 text-center sm:flex-row sm:text-left">
           <p className="text-xs text-slate-500">
             © {new Date().getFullYear()} HealthFlow AI. All rights reserved.
           </p>
-
           <p className="text-xs font-medium text-[#006B64]">
             Intelligent Healthcare Management
           </p>
@@ -449,4 +415,3 @@ function AdminDashboard() {
 }
 
 export default AdminDashboard;
-

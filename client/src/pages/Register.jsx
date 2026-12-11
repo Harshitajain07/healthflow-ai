@@ -42,7 +42,7 @@ function Register() {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:5000/api/auth/register",
+        "https://healthflow-ai-3nd4.onrender.com/api/auth/register",
         {
           fullName: trimmedName,
           email: normalizedEmail,

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import axios from "axios";
 
-const API_URL = "http://localhost:5000/api/patients";
+const API_URL = "http://https://healthflow-ai-3nd4.onrender.com/api/patients";
 
 function ManagePatients() {
   const [patients, setPatients] = useState([]);
