@@ -15,7 +15,7 @@ function Doctors() {
         const token = localStorage.getItem("token");
 
         const response = await axios.get(
-          "http://https://healthflow-ai-3nd4.onrender.com/api/doctors",
+          "https://healthflow-ai-3nd4.onrender.com/api/doctors",
           {
             headers: {
               Authorization: `Bearer ${token}`,
