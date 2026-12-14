@@ -6,25 +6,16 @@ const {
   getDoctorDashboardStats,
 } = require("../controllers/dashboardController");
 
-const {
-  protect,
-} = require("../middleware/authMiddleware");
+const { protect } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-// Patient Dashboard — Authenticated Patients
-router.get(
-  "/:patientId",
-  protect,
-  getDashboardStats
-);
+// IMPORTANT: Keep this route first
+router.get("/stats", protect, getDoctorDashboardStats);
 
-// Doctor Dashboard — Validated Doctor Account
-router.get(
-  "/stats",
-  protect,
-  getDoctorDashboardStats
-);
+// Patient dashboard route must come after /stats
+router.get("/:patientId", protect, getDashboardStats);
 
 module.exports = router;
+
 
