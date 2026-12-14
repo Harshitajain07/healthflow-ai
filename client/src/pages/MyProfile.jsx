@@ -13,7 +13,7 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 
-const API = "https://healthflow-ai-3nd4.onrender.com/api";
+const API = "https://healthflow-ai-vor0.onrender.com/api";
 
 function MyProfile() {
   const navigate = useNavigate();

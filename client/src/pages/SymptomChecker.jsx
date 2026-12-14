@@ -35,7 +35,7 @@ function SymptomChecker() {
       const token = localStorage.getItem("token");
 
       const response = await axios.post(
-        "https://healthflow-ai-3nd4.onrender.com/api/ai/symptoms",
+        "https://healthflow-ai-vor0.onrender.com/api/ai/symptoms",
         { symptoms: symptoms.trim() },
         {
           headers: token

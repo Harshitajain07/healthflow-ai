@@ -54,7 +54,7 @@ function DoctorDashboard() {
       setError("");
 
       const response = await axios.get(
-        `https://healthflow-ai-3nd4.onrender.com/api/stats?doctorId=${user.id}`,
+        `https://healthflow-ai-vor0.onrender.com/api/stats?doctorId=${user.id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

@@ -76,7 +76,7 @@ function MedicalReportAI() {
       const token = localStorage.getItem("token");
 
       const response = await axios.post(
-        "https://healthflow-ai-3nd4.onrender.com/api/reports/summarize",
+        "https://healthflow-ai-vor0.onrender.com/api/reports/summarize",
         formData,
         {
           headers: {

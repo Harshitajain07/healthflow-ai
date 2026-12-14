@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Navigate } from "react-router-dom";
 import axios from "axios";
 
-const API_URL = "https://healthflow-ai-3nd4.onrender.com/api";
+const API_URL = "https://healthflow-ai-vor0.onrender.com/api";
 
 const FILTERS = [
   "All",

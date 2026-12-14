@@ -4,7 +4,7 @@ import axios from "axios";
 import ReactMarkdown from "react-markdown";
 import { useNavigate } from "react-router-dom";
 
-const API = "https://healthflow-ai-3nd4.onrender.com/api/chat";
+const API = "https://healthflow-ai-vor0.onrender.com/api/chat";
 
 const suggestions = [
   "How can I maintain a healthy lifestyle?",

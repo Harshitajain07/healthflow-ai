@@ -32,7 +32,7 @@ function DoctorAppointments() {
       }
 
       const response = await axios.get(
-        "https://healthflow-ai-3nd4.onrender.com/api",
+        "https://healthflow-ai-vor0.onrender.com/api",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -78,7 +78,7 @@ function DoctorAppointments() {
       const token = localStorage.getItem("token");
 
       const response = await axios.put(
-        `https://healthflow-ai-3nd4.onrender.com/api/status/${id}`,
+        `https://healthflow-ai-vor0.onrender.com/api/status/${id}`,
         { status },
         {
           headers: {

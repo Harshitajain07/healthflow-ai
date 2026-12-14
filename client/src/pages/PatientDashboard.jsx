@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 
-const API = "https://healthflow-ai-3nd4.onrender.com/api";
+const API = "https://healthflow-ai-vor0.onrender.com/api";
 
 const navigationLinks = [
   { label: "Dashboard", path: "/patient", icon: "🏠" },
