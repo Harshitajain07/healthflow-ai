@@ -13,34 +13,29 @@ const {
 } = require("../middleware/authMiddleware");
 
 // ======================================
-// Get All Doctors
-// Admin, Patient and Doctor Access
+// Get All Doctors — Public Access
+// Anyone can view registered doctors
 // ======================================
-router.get(
-  "/",
-  protect,
-  authorizeRoles("admin", "patient", "doctor"),
-  async (req, res) => {
-    try {
-      const doctors = await User.find(
-        { role: "doctor" },
-        "-password"
-      );
+router.get("/", async (req, res) => {
+  try {
+    const doctors = await User.find(
+      { role: "doctor" },
+      "-password"
+    );
 
-      res.status(200).json({
-        success: true,
-        doctors,
-      });
-    } catch (error) {
-      console.error("Get Doctors Error:", error);
+    res.status(200).json({
+      success: true,
+      doctors,
+    });
+  } catch (error) {
+    console.error("Get Doctors Error:", error);
 
-      res.status(500).json({
-        success: false,
-        message: "Unable to retrieve doctors.",
-      });
-    }
+    res.status(500).json({
+      success: false,
+      message: "Unable to retrieve doctors.",
+    });
   }
-);
+});
 
 // ======================================
 // Add Doctor — Admin Only
