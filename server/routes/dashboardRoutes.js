@@ -8,7 +8,6 @@ const {
 
 const {
   protect,
-  authorizeRoles,
 } = require("../middleware/authMiddleware");
 
 const router = express.Router();
@@ -17,16 +16,15 @@ const router = express.Router();
 router.get(
   "/:patientId",
   protect,
-  authorizeRoles("patient"),
   getDashboardStats
 );
 
-// Doctor Dashboard — Authenticated Doctors
+// Doctor Dashboard — Validated Doctor Account
 router.get(
   "/stats",
   protect,
-  authorizeRoles("doctor"),
   getDoctorDashboardStats
 );
 
 module.exports = router;
+

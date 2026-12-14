@@ -2,6 +2,7 @@
 const Appointment = require("../models/Appointment");
 const Doctor = require("../models/Doctor");
 const Prescription = require("../models/Prescription");
+const User = require("../models/User");
 const mongoose = require("mongoose");
 
 // ======================================
@@ -28,7 +29,7 @@ const getDashboardStats = async (req, res) => {
       patient: patientId,
     });
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       appointments,
       doctors,
@@ -37,7 +38,7 @@ const getDashboardStats = async (req, res) => {
   } catch (error) {
     console.error("Patient Dashboard Error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Unable to load patient dashboard statistics.",
     });
@@ -49,21 +50,35 @@ const getDashboardStats = async (req, res) => {
 // ======================================
 const getDoctorDashboardStats = async (req, res) => {
   try {
-    // Get doctor ID from the verified JWT token
+    // Get authenticated user ID from JWT
     const doctorId =
-      req.user.id || req.user._id || req.user.userId;
+      req.user.id ||
+      req.user._id ||
+      req.user.userId;
 
     if (!doctorId || !mongoose.Types.ObjectId.isValid(doctorId)) {
       return res.status(401).json({
         success: false,
-        message: "Invalid doctor authentication.",
+        message: "Invalid authentication. Please log in again.",
       });
     }
 
-    // Count appointments belonging to this doctor
+    // Verify the account and role directly in MongoDB
+    const doctor = await User.findById(doctorId);
+
+    if (!doctor || doctor.role !== "doctor") {
+      return res.status(403).json({
+        success: false,
+        message: "Access denied. Doctor account required.",
+      });
+    }
+
+    // Count only this doctor's appointments
     const [total, pending, approved, rejected, cancelled] =
       await Promise.all([
-        Appointment.countDocuments({ doctor: doctorId }),
+        Appointment.countDocuments({
+          doctor: doctorId,
+        }),
         Appointment.countDocuments({
           doctor: doctorId,
           status: "Pending",
@@ -82,7 +97,7 @@ const getDoctorDashboardStats = async (req, res) => {
         }),
       ]);
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
       total,
       pending,
@@ -93,7 +108,7 @@ const getDoctorDashboardStats = async (req, res) => {
   } catch (error) {
     console.error("Doctor Dashboard Error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Unable to load doctor dashboard statistics.",
     });
@@ -104,3 +119,4 @@ module.exports = {
   getDashboardStats,
   getDoctorDashboardStats,
 };
+
