@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 
-const API_URL = "http://https://healthflow-ai-3nd4.onrender.com/api/doctors";
+const API_URL = "https://healthflow-ai-3nd4.onrender.com/api/doctors";
 
 function ManageDoctors() {
   const navigate = useNavigate();

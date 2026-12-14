@@ -63,7 +63,7 @@ function AIPrescription() {
       const token = localStorage.getItem("token");
 
       const response = await axios.post(
-        "http://https://healthflow-ai-3nd4.onrender.com/api/prescriptions/analyze",
+        "https://healthflow-ai-3nd4.onrender.com/api/prescriptions/analyze",
         formData,
         {
           headers: {
